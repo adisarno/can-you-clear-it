@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#091322" />
+    <title>Can You Clear It? · Italian electricity market game</title>
+    <meta
+      name="description"
+      content="Six electricity auctions. Seven Italian zones. Choose the blocks and see if you can match the market engine."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="brand"
+        ><svg width="35" height="40" viewBox="0 0 35 40" aria-hidden="true">
+          <path fill="#59f4ae" d="M17 2H33L20 16H32L7 39L14 22H2Z" /></svg
+        >Can You Clear It?</a
+      >
+      <nav>
+        <a href="#levels" id="play">Play</a><a href="#learn">Learn</a
+        ><a href="#engine">About the Engine</a>
+      </nav>
+    </header>
+    <main>
+      <article id="panel"></article>
+      <section aria-label="Market map">
+        <div class="flex toolbar">
+          <small id="status"></small>
+          <div class="stamp" role="group" aria-label="Delivery quarter">
+            <button aria-label="Previous quarter" data-action="prev">‹</button
+            ><span id="time"></span
+            ><button aria-label="Next quarter" data-action="next">›</button>
+          </div>
+        </div>
+        <svg
+          id="map"
+          viewBox="45 57 770 594"
+          role="img"
+          aria-label="Italian market zones"
+        ></svg>
+        <div class="legend">
+          <span>━</span> At capacity <span>━</span> Available capacity
+          <span>●</span> Inactive zone
+        </div>
+        <div class="bottom"><div class="flex" id="stats"></div></div>
+      </section>
+    </main>
+    <footer>
+      <span>Synthetic auctions &nbsp; / &nbsp; Italian day-ahead market</span
+      ><span
+        >Map adapted from
+        <a href="https://github.com/guglielmo/geojson-italy"
+          >ISTAT via geojson-italy</a
+        >
+        ·
+        <a href="https://creativecommons.org/licenses/by/4.0/"
+          >CC BY 4.0</a
+        ></span
+      >
+    </footer>
+    <dialog aria-labelledby="heading">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div id="content"></div>
+    </dialog>
+    <script src="italy.js"></script>
+    <script src="auctions.js"></script>
+    <script src="price-ranges.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
